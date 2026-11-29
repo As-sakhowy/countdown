@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>100 Days of Software Testing — Test Guru & AI Test Engineer Roadmap</title>
+  <meta name="description" content="A 5-phase, 500-day live countdown and tracker: Manual, API & Playwright, Performance, Database, Security and AI Test Engineering." />
+
+  <!-- Social sharing (LinkedIn, WhatsApp, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="100 Days of Software Testing — Path to AI Test Engineer & Test Guru" />
+  <meta property="og:description" content="5 phases × 100 days: Playwright (JS→TS), k6 Performance, Database, DevSecOps Security and LLM/AI Evaluation." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="100 Days of Software Testing — Path to AI Test Engineer & Test Guru" />
+  <meta name="twitter:description" content="5 phases × 100 days: Playwright (JS→TS), k6 Performance, Database, DevSecOps Security and LLM/AI Evaluation." />
+
+  <!-- Inline emoji favicon (no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏳</text></svg>">
+
   <!-- Tailwind CSS via CDN for zero-build GitHub Pages deployment -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, JetBrains Mono & Amiri for respectful Arabic-inspired styling -->
@@ -124,16 +137,16 @@
         </div>
 
         <div class="glass-card rounded-2xl p-4">
-          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Graduation Buffer</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Days to Graduation</p>
           <p class="text-xl sm:text-2xl font-bold font-mono text-white mt-1" id="grad-countdown-days">-- Days</p>
-          <p class="text-xs text-amber-300 mt-1">~11 wks spare before Jun 28, 2028</p>
+          <p class="text-xs text-amber-300 mt-1">Plan ends Apr 12, 2028 → 77-day (~11 wk) buffer</p>
         </div>
       </div>
     </section>
 
     <!-- Global Controls & Overall Progress -->
     <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="w-full md:w-2/3 space-y-2">
+      <div class="w-full md:w-1/2 space-y-2">
         <div class="flex items-center justify-between text-xs sm:text-sm">
           <span class="font-semibold text-slate-200">Overall 500-Day Mastery Progress</span>
           <span class="font-mono text-emerald-400 font-bold" id="overall-progress-text">0% Complete (0 / 20 Milestones)</span>
@@ -144,6 +157,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
+        <button id="export-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-950/60 hover:bg-indigo-900/70 text-indigo-300 border border-indigo-800/60 transition cursor-pointer">
+          ⬇ Export Progress
+        </button>
+        <button id="import-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-950/60 hover:bg-indigo-900/70 text-indigo-300 border border-indigo-800/60 transition cursor-pointer">
+          ⬆ Import Progress
+        </button>
+        <input type="file" id="import-file" accept="application/json,.json" class="hidden" />
         <button id="pause-all-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
           Pause All Timers
         </button>
@@ -158,7 +178,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-white">5-Phase Live Countdown & Execution Tracker</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Each phase runs for 100 days (14 weeks, 2 days). Use Start/Pause on any phase; progress saves automatically in your browser.</p>
+          <p class="text-xs sm:text-sm text-slate-400">Each phase runs for 100 days (14 weeks, 2 days) and follows the real calendar dates automatically. Pause a running phase if you need a break—its end date shifts accordingly. Progress saves in your browser; use Export to back it up.</p>
         </div>
       </div>
 
@@ -236,23 +256,23 @@
   </main>
 
   <!-- Custom Confirmation Modal (Replaces window.confirm/alert) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
     <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4 border border-slate-700 shadow-2xl">
       <h3 id="modal-title" class="text-lg font-bold text-white">Confirm Action</h3>
-      <p id="modal-message" class="text-sm text-slate-300">Are you sure you want to reset this countdown?</p>
+      <p id="modal-message" class="text-sm text-slate-300">Are you sure?</p>
       <div class="flex items-center justify-end gap-3 pt-2">
         <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">
           Cancel
         </button>
         <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
-          Confirm Reset
+          Confirm
         </button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-40 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-40 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
       <span id="toast-text">Saved to browser storage</span>
@@ -274,9 +294,23 @@
   <!-- Application Logic -->
   <script>
     (function () {
-      const STORAGE_KEY = 'test_guru_500_days_state_v1';
-      const HUNDRED_DAYS_SECONDS = 100 * 24 * 60 * 60; // 8,640,000 seconds
-      const GRADUATION_DATE = new Date('2028-06-28T00:00:00');
+      const STORAGE_KEY = 'test_guru_500_days_state_v2';
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const PHASE_DAYS = 100;
+      const PHASE_MS = PHASE_DAYS * DAY_MS;
+
+      // Calendar anchors (local midnight). Month index: 10 = November, 5 = June.
+      const PROGRAM_START = { y: 2026, m: 10, d: 29 };
+      const GRADUATION_DATE = new Date(2028, 5, 28);
+
+      // Phase N runs from start + (N-1)*100 days to start + N*100 days.
+      // The Date constructor rolls day overflow into the right month/year and is DST-safe.
+      function phaseBaseStart(id) {
+        return new Date(PROGRAM_START.y, PROGRAM_START.m, PROGRAM_START.d + (id - 1) * PHASE_DAYS).getTime();
+      }
+      function phaseBaseEnd(id) {
+        return new Date(PROGRAM_START.y, PROGRAM_START.m, PROGRAM_START.d + id * PHASE_DAYS).getTime();
+      }
 
       // Roadmap Phase Definitions
       const PHASES_CONFIG = [
@@ -285,9 +319,9 @@
           badge: 'PHASE 01 • DAYS 1–100',
           title: 'Manual, API & Playwright Mastery (JS → TS)',
           dateRange: 'Nov 29, 2026 – Mar 9, 2027',
+          startLabel: 'Nov 29, 2026',
           stack: 'JavaScript → TypeScript • Playwright • GitHub Actions',
           accent: 'emerald',
-          defaultRunning: true,
           summary: 'Revise Manual & API testing foundations, then build 4 enterprise Playwright repositories on GitHub (Projects 1–2 in JS, Projects 3–4 in TS) with POM, hybrid API seeding, storageState auth reuse, network mocking, and CI/CD HTML reports.',
           websites: [
             { name: 'Toolshop (Practice Software Testing)', url: 'https://practicesoftwaretesting.com' },
@@ -309,9 +343,9 @@
           badge: 'PHASE 02 • DAYS 101–200',
           title: 'Performance & Load Testing Engineering',
           dateRange: 'Mar 9, 2027 – Jun 17, 2027',
+          startLabel: 'Mar 9, 2027',
           stack: 'Grafana k6 (JS/TS) • Apache JMeter • Web Vitals',
           accent: 'indigo',
-          defaultRunning: false,
           summary: 'Transition your JS/TS skills directly into Grafana k6 and JMeter. Design smoke, load, stress, spike, and soak tests, define SLA latency thresholds (p95/p99), and automate performance gates in GitHub Actions.',
           websites: [
             { name: 'Grafana QuickPizza Load App', url: 'https://quickpizza.grafana.com' },
@@ -331,9 +365,9 @@
           badge: 'PHASE 03 • DAYS 201–300 • DONE BEFORE END OF 2027',
           title: 'Database Testing & Data Integrity',
           dateRange: 'Jun 17, 2027 – Sep 25, 2027',
+          startLabel: 'Jun 17, 2027',
           stack: 'PostgreSQL • SQLite • MongoDB • Playwright DB Hooks',
           accent: 'cyan',
-          defaultRunning: false,
           summary: 'Master backend data verification: complex SQL joins, ACID transaction rollbacks, schema/constraint validation, triggers, data migration checks, and direct DB assertions inside Playwright TypeScript suites.',
           websites: [
             { name: 'Supabase (Cloud PostgreSQL)', url: 'https://supabase.com' },
@@ -353,9 +387,9 @@
           badge: 'PHASE 04 • DAYS 301–400',
           title: 'Security Testing & DevSecOps (With & Without AI)',
           dateRange: 'Sep 25, 2027 – Jan 3, 2028',
+          startLabel: 'Sep 25, 2027',
           stack: 'OWASP ZAP • Burp Suite • JWT Fuzzing • AI Triage',
           accent: 'amber',
-          defaultRunning: false,
           summary: 'Uncover vulnerabilities across web apps and APIs using OWASP Top 10 methodologies, automated OWASP ZAP baseline/active scans in CI, JWT tampering, IDOR/SQLi/XSS testing, and AI-assisted vulnerability triage.',
           websites: [
             { name: 'OWASP Juice Shop', url: 'https://owasp.org/www-project-juice-shop/' },
@@ -375,9 +409,9 @@
           badge: 'PHASE 05 • DAYS 401–500 • TEST GURU MILESTONE',
           title: 'AI Test Engineer — Testing AI Apps & LLMs',
           dateRange: 'Jan 3, 2028 – Apr 12, 2028',
+          startLabel: 'Jan 3, 2028',
           stack: 'Promptfoo (TS) • RAG Evals • LLM Red-Teaming • Ollama',
           accent: 'purple',
-          defaultRunning: false,
           summary: 'Become a specialized AI Test Engineer 2.5 months before CS graduation. Evaluate non-deterministic LLM outputs, measure RAG faithfulness/hallucination rates, red-team against prompt injections, and build AI self-healing test pipelines.',
           websites: [
             { name: 'Promptfoo LLM Eval & Red-Team', url: 'https://www.promptfoo.dev' },
@@ -399,84 +433,99 @@
         emerald: {
           badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
           bar: 'bg-emerald-500',
-          btnPrimary: 'bg-emerald-600 hover:bg-emerald-500 text-white',
           highlight: 'text-emerald-400'
         },
         indigo: {
           badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
           bar: 'bg-indigo-500',
-          btnPrimary: 'bg-indigo-600 hover:bg-indigo-500 text-white',
           highlight: 'text-indigo-400'
         },
         cyan: {
           badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
           bar: 'bg-cyan-500',
-          btnPrimary: 'bg-cyan-600 hover:bg-cyan-500 text-white',
           highlight: 'text-cyan-400'
         },
         amber: {
           badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
           bar: 'bg-amber-500',
-          btnPrimary: 'bg-amber-600 hover:bg-amber-500 text-white',
           highlight: 'text-amber-400'
         },
         purple: {
           badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
           bar: 'bg-purple-500',
-          btnPrimary: 'bg-purple-600 hover:bg-purple-500 text-white',
           highlight: 'text-purple-400'
         }
       };
 
-      // Load or initialize state
-      function getInitialState() {
-        const defaultState = {};
-        PHASES_CONFIG.forEach(p => {
-          defaultState[p.id] = {
-            remainingSeconds: HUNDRED_DAYS_SECONDS,
-            isRunning: p.defaultRunning,
-            lastTickTimestamp: p.defaultRunning ? Date.now() : null,
-            completedMilestones: [false, false, false, false]
-          };
-        });
-
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) return defaultState;
-          const parsed = JSON.parse(saved);
-          const now = Date.now();
-
-          PHASES_CONFIG.forEach(p => {
-            if (!parsed[p.id]) {
-              parsed[p.id] = defaultState[p.id];
-            } else {
-              // Account for real elapsed time while tab was closed if timer was running
-              if (parsed[p.id].isRunning && parsed[p.id].lastTickTimestamp) {
-                const elapsedSec = Math.floor((now - parsed[p.id].lastTickTimestamp) / 1000);
-                if (elapsedSec > 0) {
-                  parsed[p.id].remainingSeconds = Math.max(0, parsed[p.id].remainingSeconds - elapsedSec);
-                  parsed[p.id].lastTickTimestamp = now;
-                }
-              }
-            }
-          });
-          return parsed;
-        } catch (e) {
-          return defaultState;
-        }
+      // ---------- State ----------
+      // Per phase: pausedAt (ms timestamp or null), pausedTotalMs (total time spent paused,
+      // which shifts the phase's end date), and the milestone checkboxes.
+      function freshPhaseState() {
+        return { pausedAt: null, pausedTotalMs: 0, completedMilestones: [false, false, false, false] };
       }
 
-      let state = getInitialState();
+      function sanitizePhaseState(raw) {
+        const base = freshPhaseState();
+        if (!raw || typeof raw !== 'object') return base;
+        if (typeof raw.pausedAt === 'number' && isFinite(raw.pausedAt) && raw.pausedAt > 0) {
+          base.pausedAt = raw.pausedAt;
+        }
+        if (typeof raw.pausedTotalMs === 'number' && isFinite(raw.pausedTotalMs) && raw.pausedTotalMs >= 0) {
+          base.pausedTotalMs = raw.pausedTotalMs;
+        }
+        if (Array.isArray(raw.completedMilestones)) {
+          base.completedMilestones = base.completedMilestones.map((_, i) => raw.completedMilestones[i] === true);
+        }
+        return base;
+      }
+
+      function sanitizeState(rawState) {
+        const clean = {};
+        PHASES_CONFIG.forEach(p => {
+          clean[p.id] = sanitizePhaseState(rawState ? rawState[p.id] : null);
+        });
+        return clean;
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return sanitizeState(JSON.parse(saved));
+        } catch (e) {
+          // Corrupt or unavailable storage: fall through to a fresh state
+        }
+        return sanitizeState(null);
+      }
+
+      let state = loadState();
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // Ignore storage quota errors
+          // Ignore storage quota / private-mode errors
         }
       }
 
-      // Toast helper
+      // ---------- Calendar-based phase computation ----------
+      // status: 'upcoming' | 'running' | 'paused' | 'completed'
+      function getPhaseInfo(phase, nowMs) {
+        const s = state[phase.id];
+        const start = phaseBaseStart(phase.id) + s.pausedTotalMs;
+        const end = phaseBaseEnd(phase.id) + s.pausedTotalMs;
+        const ref = s.pausedAt ? s.pausedAt : nowMs;
+        const remainingMs = Math.min(PHASE_MS, Math.max(0, end - ref));
+
+        let status;
+        if (s.pausedAt) status = 'paused';
+        else if (nowMs < start) status = 'upcoming';
+        else if (remainingMs <= 0) status = 'completed';
+        else status = 'running';
+
+        return { status, remainingSeconds: Math.ceil(remainingMs / 1000) };
+      }
+
+      // ---------- Toast ----------
       let toastTimeout;
       function showToast(msg) {
         const toast = document.getElementById('toast');
@@ -489,18 +538,21 @@
         }, 2200);
       }
 
-      // Custom Modal Confirmation helper (No alert/confirm)
+      // ---------- Custom confirmation modal (no alert/confirm) ----------
       let pendingModalAction = null;
       const modal = document.getElementById('confirm-modal');
       const modalTitle = document.getElementById('modal-title');
       const modalMessage = document.getElementById('modal-message');
+      const modalConfirmBtn = document.getElementById('modal-confirm-btn');
 
-      function openConfirmModal(title, message, onConfirm) {
+      function openConfirmModal(title, message, onConfirm, confirmLabel) {
         modalTitle.textContent = title;
         modalMessage.textContent = message;
+        modalConfirmBtn.textContent = confirmLabel || 'Confirm';
         pendingModalAction = onConfirm;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        modalConfirmBtn.focus();
       }
 
       function closeConfirmModal() {
@@ -510,12 +562,16 @@
       }
 
       document.getElementById('modal-cancel-btn').addEventListener('click', closeConfirmModal);
-      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
-        if (pendingModalAction) pendingModalAction();
+      modalConfirmBtn.addEventListener('click', () => {
+        const action = pendingModalAction;
         closeConfirmModal();
+        if (action) action();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeConfirmModal();
       });
 
-      // Format time breakdown into Days + Weeks
+      // ---------- Formatting ----------
       function formatCountdownParts(totalSeconds) {
         const clamped = Math.max(0, Math.floor(totalSeconds));
         const totalDays = Math.floor(clamped / 86400);
@@ -538,10 +594,13 @@
         };
       }
 
-      // Render all 5 phase cards once, then update numbers smoothly every second
+      // ---------- Rendering ----------
+      const lastRenderedStatus = {};
+
       function renderPhaseCards() {
         const container = document.getElementById('phases-container');
         container.innerHTML = '';
+        Object.keys(lastRenderedStatus).forEach(k => delete lastRenderedStatus[k]);
 
         PHASES_CONFIG.forEach((phase, index) => {
           const pState = state[phase.id];
@@ -550,7 +609,7 @@
 
           const card = document.createElement('article');
           card.id = `phase-card-${phase.id}`;
-          card.className = `glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-300 ${pState.isRunning ? 'glass-card-active' : ''} ${isFullSpan ? 'lg:col-span-2' : ''}`;
+          card.className = `glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-300 ${isFullSpan ? 'lg:col-span-2' : ''}`;
 
           const websitesHtml = phase.websites.map(site => `
             <a href="${site.url}" target="_blank" rel="noopener noreferrer"
@@ -583,11 +642,8 @@
                   <h3 class="text-lg sm:text-xl font-bold text-white pt-1">${phase.title}</h3>
                 </div>
 
-                <!-- Status Pill -->
-                <div id="status-pill-${phase.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold ${pState.isRunning ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400 border border-slate-700'}">
-                  <span class="w-2 h-2 rounded-full ${pState.isRunning ? 'bg-emerald-400 animate-pulse-dot' : 'bg-slate-500'}"></span>
-                  <span>${pState.isRunning ? 'RUNNING' : 'PAUSED'}</span>
-                </div>
+                <!-- Status Pill (filled in by updateAllUI) -->
+                <div id="status-pill-${phase.id}"></div>
               </div>
 
               <!-- Date & Stack Meta -->
@@ -652,15 +708,13 @@
               </div>
             </div>
 
-            <!-- Action Controls: Start/Pause + Reset -->
+            <!-- Action Controls: Pause/Resume + Reset -->
             <div class="flex items-center gap-3 pt-3 border-t border-slate-800/80">
               <button data-toggle-phase="${phase.id}" id="toggle-btn-${phase.id}"
-                      class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer ${pState.isRunning ? 'bg-amber-600 hover:bg-amber-500 text-white' : styles.btnPrimary}">
-                ${pState.isRunning ? '⏸ Pause Phase ' + phase.id : '▶ Start Phase ' + phase.id}
-              </button>
+                      class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm"></button>
               <button data-reset-phase="${phase.id}"
                       class="py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer"
-                      title="Reset Phase ${phase.id} to 100 Days">
+                      title="Clear any pause and re-sync Phase ${phase.id} to its calendar dates">
                 ↺ Reset
               </button>
             </div>
@@ -674,16 +728,27 @@
       }
 
       function attachCardListeners() {
-        // Start / Pause buttons
+        // Pause / Resume buttons
         document.querySelectorAll('[data-toggle-phase]').forEach(btn => {
           btn.addEventListener('click', () => {
             const id = Number(btn.getAttribute('data-toggle-phase'));
+            const phase = PHASES_CONFIG.find(p => p.id === id);
             const pState = state[id];
-            pState.isRunning = !pState.isRunning;
-            pState.lastTickTimestamp = pState.isRunning ? Date.now() : null;
+            const now = Date.now();
+
+            if (pState.pausedAt) {
+              // Resume: the time spent paused pushes this phase's end date later
+              pState.pausedTotalMs += Math.max(0, now - pState.pausedAt);
+              pState.pausedAt = null;
+              showToast(`Phase ${id} resumed`);
+            } else if (getPhaseInfo(phase, now).status === 'running') {
+              pState.pausedAt = now;
+              showToast(`Phase ${id} paused`);
+            } else {
+              return;
+            }
             saveState();
-            updatePhaseControlVisuals(id);
-            showToast(pState.isRunning ? `Phase ${id} countdown started` : `Phase ${id} countdown paused`);
+            updateAllUI();
           });
         });
 
@@ -693,16 +758,15 @@
             const id = Number(btn.getAttribute('data-reset-phase'));
             openConfirmModal(
               `Reset Phase ${id}?`,
-              `This will reset Phase ${id} back to 100 Days (14 Weeks, 2 Days) and pause its timer.`,
+              `This clears any pause on Phase ${id} and re-syncs its countdown to the original calendar dates. Your checked deliverables are kept.`,
               () => {
-                state[id].remainingSeconds = HUNDRED_DAYS_SECONDS;
-                state[id].isRunning = false;
-                state[id].lastTickTimestamp = null;
+                state[id].pausedAt = null;
+                state[id].pausedTotalMs = 0;
                 saveState();
-                updatePhaseControlVisuals(id);
                 updateAllUI();
-                showToast(`Phase ${id} reset to 100 days`);
-              }
+                showToast(`Phase ${id} re-synced to calendar`);
+              },
+              'Confirm Reset'
             );
           });
         });
@@ -726,26 +790,45 @@
         });
       }
 
-      function updatePhaseControlVisuals(id) {
-        const phase = PHASES_CONFIG.find(p => p.id === id);
-        const pState = state[id];
-        const styles = ACCENT_STYLES[phase.accent];
-        const card = document.getElementById(`phase-card-${id}`);
-        const statusPill = document.getElementById(`status-pill-${id}`);
-        const toggleBtn = document.getElementById(`toggle-btn-${id}`);
+      // Status pill + toggle button + card glow, only touched when the status changes
+      function applyStatusVisuals(phase, status) {
+        if (lastRenderedStatus[phase.id] === status) return;
+        lastRenderedStatus[phase.id] = status;
 
-        if (pState.isRunning) {
-          card.classList.add('glass-card-active');
-          statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span><span>RUNNING</span>`;
-          toggleBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer bg-amber-600 hover:bg-amber-500 text-white';
-          toggleBtn.textContent = `⏸ Pause Phase ${id}`;
+        const card = document.getElementById(`phase-card-${phase.id}`);
+        const pill = document.getElementById(`status-pill-${phase.id}`);
+        const btn = document.getElementById(`toggle-btn-${phase.id}`);
+        if (!card || !pill || !btn) return;
+
+        const pillBase = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold';
+        const btnBase = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm';
+
+        card.classList.toggle('glass-card-active', status === 'running');
+
+        if (status === 'running') {
+          pill.className = `${pillBase} bg-emerald-500/15 text-emerald-300 border border-emerald-500/40`;
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span><span>RUNNING</span>';
+          btn.className = `${btnBase} bg-amber-600 hover:bg-amber-500 text-white cursor-pointer`;
+          btn.textContent = `⏸ Pause Phase ${phase.id}`;
+          btn.disabled = false;
+        } else if (status === 'paused') {
+          pill.className = `${pillBase} bg-amber-500/15 text-amber-300 border border-amber-500/40`;
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>PAUSED</span>';
+          btn.className = `${btnBase} bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer`;
+          btn.textContent = `▶ Resume Phase ${phase.id}`;
+          btn.disabled = false;
+        } else if (status === 'upcoming') {
+          pill.className = `${pillBase} bg-slate-800 text-slate-400 border border-slate-700`;
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>UPCOMING</span>';
+          btn.className = `${btnBase} bg-slate-800 text-slate-400 border border-slate-700 opacity-70 cursor-not-allowed`;
+          btn.textContent = `⏳ Starts ${phase.startLabel}`;
+          btn.disabled = true;
         } else {
-          card.classList.remove('glass-card-active');
-          statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700';
-          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>PAUSED</span>`;
-          toggleBtn.className = `flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer ${styles.btnPrimary}`;
-          toggleBtn.textContent = `▶ Start Phase ${id}`;
+          pill.className = `${pillBase} bg-indigo-500/15 text-indigo-300 border border-indigo-500/40`;
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-indigo-400"></span><span>COMPLETED</span>';
+          btn.className = `${btnBase} bg-slate-800 text-slate-400 border border-slate-700 opacity-70 cursor-not-allowed`;
+          btn.textContent = `✓ Phase ${phase.id} Completed`;
+          btn.disabled = true;
         }
       }
 
@@ -772,17 +855,18 @@
       }
 
       function updateAllUI() {
-        // Update graduation countdown KPI
-        const now = new Date();
-        const diffMs = Math.max(0, GRADUATION_DATE - now);
-        const gradDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        const nowMs = Date.now();
+
+        // Days to graduation
+        const diffMs = Math.max(0, GRADUATION_DATE.getTime() - nowMs);
+        const gradDays = Math.ceil(diffMs / DAY_MS);
         const gradEl = document.getElementById('grad-countdown-days');
         if (gradEl) gradEl.textContent = `${gradDays} Days`;
 
-        // Update each phase timer display
+        // Each phase countdown
         PHASES_CONFIG.forEach(p => {
-          const pState = state[p.id];
-          const parts = formatCountdownParts(pState.remainingSeconds);
+          const info = getPhaseInfo(p, nowMs);
+          const parts = formatCountdownParts(info.remainingSeconds);
 
           const daysEl = document.getElementById(`days-${p.id}`);
           const hoursEl = document.getElementById(`hours-${p.id}`);
@@ -795,76 +879,118 @@
           if (minsEl) minsEl.textContent = parts.minutes;
           if (secsEl) secsEl.textContent = parts.seconds;
           if (weeksEl) {
-            if (pState.remainingSeconds <= 0) {
+            if (info.status === 'completed') {
               weeksEl.textContent = '🎉 Phase Completed! (0 Weeks, 0 Days)';
+            } else if (info.status === 'upcoming') {
+              weeksEl.textContent = `Starts ${p.startLabel} • ${parts.weeks} Weeks, ${parts.extraDays} Days total`;
             } else {
               weeksEl.textContent = `${parts.weeks} Weeks, ${parts.extraDays} Days remaining (${parts.decimalWeeks} wks)`;
             }
           }
+
+          applyStatusVisuals(p, info.status);
         });
 
         updateProgressBars();
       }
 
-      // Global Pause All & Reset All controls
+      // ---------- Global controls ----------
       document.getElementById('pause-all-btn').addEventListener('click', () => {
+        const now = Date.now();
+        let paused = 0;
         PHASES_CONFIG.forEach(p => {
-          state[p.id].isRunning = false;
-          state[p.id].lastTickTimestamp = null;
-          updatePhaseControlVisuals(p.id);
+          if (getPhaseInfo(p, now).status === 'running') {
+            state[p.id].pausedAt = now;
+            paused++;
+          }
         });
         saveState();
-        showToast('All phase timers paused');
+        updateAllUI();
+        showToast(paused ? 'Running phase timers paused' : 'No running timers to pause');
       });
 
       document.getElementById('reset-all-btn').addEventListener('click', () => {
         openConfirmModal(
           'Reset All 5 Phases?',
-          'This will reset all 5 countdowns back to 100 Days each and clear milestone checkboxes.',
+          'This clears all pauses, re-syncs every countdown to its calendar dates, and unchecks all milestone checkboxes.',
           () => {
-            PHASES_CONFIG.forEach(p => {
-              state[p.id] = {
-                remainingSeconds: HUNDRED_DAYS_SECONDS,
-                isRunning: p.defaultRunning,
-                lastTickTimestamp: p.defaultRunning ? Date.now() : null,
-                completedMilestones: [false, false, false, false]
-              };
-            });
+            state = sanitizeState(null);
             saveState();
             renderPhaseCards();
             showToast('All 5 phases reset');
-          }
+          },
+          'Confirm Reset'
         );
       });
 
-      // 1-second precision tick loop using real clock delta
-      setInterval(() => {
-        const now = Date.now();
-        let changed = false;
-
-        PHASES_CONFIG.forEach(p => {
-          const pState = state[p.id];
-          if (pState.isRunning && pState.remainingSeconds > 0) {
-            const last = pState.lastTickTimestamp || now;
-            const deltaSec = Math.floor((now - last) / 1000);
-            if (deltaSec >= 1) {
-              pState.remainingSeconds = Math.max(0, pState.remainingSeconds - deltaSec);
-              pState.lastTickTimestamp = now;
-              changed = true;
-
-              if (pState.remainingSeconds === 0) {
-                pState.isRunning = false;
-                updatePhaseControlVisuals(p.id);
-              }
-            }
-          }
-        });
-
-        if (changed) {
-          saveState();
+      // ---------- Export / Import progress ----------
+      document.getElementById('export-btn').addEventListener('click', () => {
+        try {
+          const payload = {
+            app: 'test_guru_500_days',
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            state: state
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `test-guru-progress-${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Progress exported');
+        } catch (e) {
+          showToast('Export failed');
         }
-        updateAllUI();
-      }, 1000);
+      });
+
+      const importFileInput = document.getElementById('import-file');
+      document.getElementById('import-btn').addEventListener('click', () => importFileInput.click());
+
+      importFileInput.addEventListener('change', () => {
+        const file = importFileInput.files && importFileInput.files[0];
+        importFileInput.value = '';
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          let imported;
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || parsed.app !== 'test_guru_500_days' || typeof parsed.state !== 'object' || parsed.state === null) {
+              throw new Error('Not a progress file');
+            }
+            imported = sanitizeState(parsed.state);
+          } catch (e) {
+            showToast('Invalid progress file');
+            return;
+          }
+          openConfirmModal(
+            'Import progress?',
+            'This replaces the progress currently saved in this browser with the contents of the selected file.',
+            () => {
+              state = imported;
+              saveState();
+              renderPhaseCards();
+              showToast('Progress imported');
+            },
+            'Import'
+          );
+        };
+        reader.onerror = () => showToast('Could not read file');
+        reader.readAsText(file);
+      });
+
+      // ---------- Tick loop ----------
+      // Everything is derived from the real clock, so there is no drift.
+      setInterval(updateAllUI, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateAllUI();
+      });
 
       // Initialize application
       renderPhaseCards();
